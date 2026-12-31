@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ToolVerse | AI Tools Directory</title>
+<meta name="description" content="Discover AI tools for video, images, writing, coding and more.">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#080b18;--panel:#151b30;--text:#f7f5ff;
+  --muted:#b9c1dc;--accent:#a78bfa;--line:#343b59;
+}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+button,input{font:inherit}
+button,a{cursor:pointer}
+button{color:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:3px solid #c4b5fd;outline-offset:4px;
+}
+.ambient{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  pointer-events:none;background:#080b18;
+}
+.ambient::before,.ambient::after{
+  content:"";position:absolute;width:65vw;height:65vw;
+  border-radius:50%;filter:blur(80px);opacity:.38;
+  animation:drift 18s ease-in-out infinite alternate;
+}
+.ambient::before{
+  background:#6533d9;top:-30%;left:-15%;
+}
+.ambient::after{
+  background:#1264ba;right:-20%;bottom:-35%;
+  animation-delay:-8s;
+}
+@keyframes drift{
+  to{transform:translate(25vw,18vh) scale(1.2)}
+}
+header{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:18px 5%;
+  background:#101426ed;backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:clamp(24px,3vw,38px);font-weight:850;color:#d1c2ff}
+.navbtn,.filter{
+  border:1px solid var(--line);border-radius:14px;
+  background:#202640;padding:12px 18px;font-weight:700;
+}
+main{max-width:1500px;margin:auto;padding:24px 5% 60px}
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:clamp(42px,7vw,100px) 20px;
+  border:1px solid #6757a0;border-radius:32px;
+  background:linear-gradient(125deg,#25134e,#172b60,#152140);
+  box-shadow:0 0 60px #6533d933;
+}
+.hero::before{
+  content:"";position:absolute;inset:-70%;
+  background:conic-gradient(transparent,#9b78ff44,
+    transparent,#4dbaff33,transparent);
+  animation:spin 22s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{position:relative}
+.eyebrow{
+  display:inline-block;background:#ffffff15;
+  border:1px solid #ffffff33;border-radius:30px;
+  padding:8px 16px;font-weight:700;letter-spacing:2px;
+}
+h1{
+  font-size:clamp(42px,7vw,94px);line-height:1.05;
+  margin:20px 0;
+}
+.gradient{
+  background:linear-gradient(90deg,#fff,#c6aaff,#79d9ff);
+  color:transparent;background-clip:text;
+}
+.hero p{font-size:clamp(18px,2.4vw,27px);color:#e0e4ff}
+.searchbox{
+  position:relative;max-width:780px;margin:28px auto 0;
+}
+#search{
+  width:100%;border:2px solid #a78bfa;border-radius:20px;
+  padding:22px 22px 22px 58px;font-size:clamp(18px,2.5vw,25px);
+  color:white;background:#10152c;box-shadow:0 0 25px #a78bfa33;
+}
+.searchicon{
+  position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  font-size:24px;pointer-events:none;
+}
+#hint{
+  position:absolute;left:58px;top:50%;transform:translateY(-50%);
+  color:#d0c1ff;pointer-events:none;font-size:clamp(18px,2.5vw,25px);
+  animation:glow 2s ease-in-out infinite;
+}
+@keyframes glow{50%{opacity:.55}}
+h2{font-size:clamp(28px,4vw,42px);margin:36px 0 18px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+#categories{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.category{
+  text-align:left;border:1px solid var(--line);
+  background:linear-gradient(140deg,#242b49,#151b30);
+  padding:20px;border-radius:20px;font-size:20px;font-weight:750;
+  transition:transform .2s,border-color .2s;
+}
+.category span{display:block;font-size:36px;margin-bottom:8px}
+.category:hover,.category.active{
+  border-color:#bda4ff;background:#392966;transform:translateY(-3px);
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filter.active,.navbtn.active{background:#533a94;border-color:#bda4ff}
+#count{font-size:18px;color:var(--muted)}
+.tool{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(145deg,#202741,#11172a);
+  border:1px solid var(--line);border-radius:24px;padding:22px;
+  transition:transform .2s,box-shadow .2s;
+}
+.tool:hover{transform:translateY(-5px);box-shadow:0 10px 30px #7648e833}
+.logo{
+  width:66px;height:66px;border-radius:18px;
+  display:grid;place-items:center;background:#fff;color:#4b318d;
+  font-size:30px;font-weight:800;overflow:hidden;
+}
+.logo img{width:44px;height:44px;object-fit:contain}
+.tool h3{font-size:27px;margin:0}
+.tool p{font-size:18px;line-height:1.5;color:var(--muted);margin:0}
+.tag{
+  align-self:flex-start;border-radius:20px;padding:6px 12px;
+  background:#382c61;color:#e1d5ff;font-size:14px;
+}
+.top{
+  background:#573f19;color:#ffdc8c;border:1px solid #94702d;
+}
+.star{
+  position:absolute;right:16px;top:16px;border:1px solid var(--line);
+  background:#252b43;border-radius:50%;width:42px;height:42px;font-size:25px;
+}
+.star.saved{color:#ffd15b}
+.open,.visit{
+  display:block;text-align:center;border:0;border-radius:14px;
+  padding:14px;background:linear-gradient(90deg,#7042dc,#2866d7);
+  color:white;font-size:18px;font-weight:700;text-decoration:none;
+}
+.open{margin-top:auto}
+dialog{
+  background:#181e34;color:white;border:1px solid #6d5a9e;
+  border-radius:24px;width:min(520px,92vw);padding:26px;
+}
+dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+dialog h2{margin:10px 0}
+dialog p{font-size:19px;line-height:1.5;color:var(--muted)}
+.close{float:right;border:0;background:#303751;border-radius:10px;padding:8px 14px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  #categories{grid-template-columns:repeat(2,1fr)}
+  header{padding:14px 4%}
+  main{padding:16px 4% 40px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header>
+  <div class="brand">✦ AI ToolVerse</div>
+  <button class="navbtn" id="favorites">★ Favorites</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">AI DISCOVERY HUB</span>
+    <h1 class="gradient">Discover AI Tools</h1>
+    <p>Explore creative AI tools from around the world.</p>
+    <div class="searchbox">
+      <span class="searchicon">⌕</span>
+      <input id="search" type="search" aria-label="Search AI tools">
+      <span id="hint">Search Canva...</span>
+    </div>
+  </div>
+</section>
+<h2>Explore Categories</h2>
+<div id="categories" class="grid"></div>
+<h2 id="heading">All AI Tools</h2>
+<div class="toolbar">
+  <button class="filter active" id="all">All Tools</button>
+  <button class="filter" id="top">★ Top Picks</button>
+</div>
+<p id="count"></p>
+<div id="tools" class="grid"></div>
+</main>
+<dialog id="details">
+  <button class="close" id="close">✕</button>
+  <div id="detailContent"></div>
+</dialog>
+<footer>AI ToolVerse · Independent AI tools directory</footer>
+
+<script>
+// Format: name | category | official domain | description | top pick
+const raw = `
+Canva|Design|canva.com|Posters, thumbnails and presentations.|1
+Adobe Firefly|Image|firefly.adobe.com|Generate and edit images.|1
+Midjourney|Image|midjourney.com|Create artwork from text prompts.|1
+Leonardo AI|Image|leonardo.ai|Generate illustrations and visual assets.|1
+Ideogram|Image|ideogram.ai|Generate images and graphic designs.|1
+Microsoft Designer|Design|designer.microsoft.com|Create graphics and social designs.|0
+Recraft|Image|recraft.ai|Generate vector art and images.|0
+Freepik|Image|freepik.com|AI images and creative assets.|0
+Krea|Image|krea.ai|Image generation and enhancement.|0
+Dreamina|Image|dreamina.capcut.com|Generate creative visual content.|0
+Seedream|Image|seed.bytedance.com|ByteDance image generation model.|0
+Google Flow|Video|labs.google|AI filmmaking and scene creation.|1
+Seedance|Video|seed.bytedance.com/seedance2_5|ByteDance video generation model. Access varies by platform.|1
+Runway|Video|runwayml.com|Generate and edit video clips.|1
+Pika|Video|pika.art|Create short AI videos.|1
+Kling AI|Video|klingai.com|Text and image to video.|1
+Luma Dream Machine|Video|lumalabs.ai|Generate cinematic video scenes.|1
+HeyGen|Video|heygen.com|AI avatar and presenter videos.|0
+Synthesia|Video|synthesia.io|Create presenter videos with avatars.|0
+InVideo|Video|invideo.io|Create videos from scripts.|0
+VEED|Video|veed.io|Video editing and AI features.|0
+CapCut|Video|capcut.com|Video editing and creative effects.|1
+Hailuo AI|Video|hailuoai.video|Generate videos from prompts.|0
+PixVerse|Video|pixverse.ai|Generate and animate video scenes.|0
+Vidu|Video|vidu.com|AI video generation.|0
+ChatGPT|Writing|chatgpt.com|Writing, ideas and general assistance.|1
+Google Gemini|Writing|gemini.google.com|Multimodal assistance and writing.|1
+Claude|Writing|claude.ai|Writing, analysis and coding.|1
+Grammarly|Writing|grammarly.com|Improve grammar and clarity.|0
+QuillBot|Writing|quillbot.com|Paraphrase and improve text.|0
+Jasper|Marketing|jasper.ai|Marketing and brand content.|0
+Copy.ai|Marketing|copy.ai|Sales and marketing writing.|0
+Writesonic|Writing|writesonic.com|Generate and edit written content.|0
+DeepSeek|Writing|deepseek.com|AI chat and reasoning assistance.|0
+Qwen|Writing|qwen.ai|AI assistant for text and coding.|0
+Perplexity|Research|perplexity.ai|Research with linked sources.|1
+NotebookLM|Research|notebooklm.google.com|Study and summarize source materials.|1
+Elicit|Research|elicit.com|Research paper discovery.|0
+Consensus|Research|consensus.app|Search scientific research.|0
+Gamma|Design|gamma.app|Create presentations and documents.|1
+Beautiful.ai|Design|beautiful.ai|Design slide presentations.|0
+Figma|Design|figma.com|Interface design and prototyping.|0
+Looka|Design|looka.com|Brand identity and logo design.|0
+ElevenLabs|Audio|elevenlabs.io|Generate speech and voiceovers.|1
+Suno|Audio|suno.com|Generate songs and music.|1
+Udio|Audio|udio.com|Generate music from prompts.|0
+Adobe Podcast|Audio|podcast.adobe.com|Enhance spoken audio.|0
+Murf|Audio|murf.ai|Generate voiceovers.|0
+PlayHT|Audio|play.ht|Text to speech.|0
+GitHub Copilot|Coding|github.com/features/copilot|AI coding assistance.|1
+Replit|Coding|replit.com|Build and run apps.|1
+Bolt|Coding|bolt.new|Build web apps from prompts.|1
+Lovable|Coding|lovable.dev|Create websites and web apps.|1
+Cursor|Coding|cursor.com|AI-assisted code editor.|0
+Framer|Coding|framer.com|Design and publish websites.|0
+v0|Coding|v0.dev|Generate web interfaces.|0
+Notion AI|Business|notion.so|Workspace and document assistance.|0
+Zapier|Business|zapier.com|Automate workflows.|0
+Make|Business|make.com|Connect apps and automate tasks.|0
+HubSpot|Marketing|hubspot.com|CRM and marketing tools.|0
+AdCreative.ai|Marketing|adcreative.ai|Generate advertising creatives.|0
+Synthesizer V|Audio|dreamtonics.com|Singing voice synthesis.|0
+Remove.bg|Image|remove.bg|Remove image backgrounds.|0
+Topaz Labs|Image|topazlabs.com|Image enhancement and upscaling.|0
+`;
+const categories=[
+ ["🌐","All Tools"],["🎬","Video"],["🎨","Image"],
+ ["✍️","Writing"],["🎙️","Audio"],["💻","Coding"],
+ ["🖼️","Design"],["📣","Marketing"],["📊","Business"],
+ ["📚","Research"]
+];
+const data=raw.trim().split("\n").map(line=>{
+  const [name,category,domain,desc,top]=line.split("|");
+  return {name,category,domain,desc,top:top==="1"};
+});
+const $=id=>document.getElementById(id);
+const search=$("search");
+let category="All Tools",mode="all";
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem("toolverse-favorites")||"[]"))}catch{}
+function save(){
+  try{localStorage.setItem("toolverse-favorites",JSON.stringify([...saved]))}catch{}
+}
+function url(t){return "https://"+t.domain}
+function logo(t){
+  const box=document.createElement("div");
+  box.className="logo";
+  box.textContent=t.name[0];
+  const img=new Image();
+  img.alt=t.name+" website icon";
+  img.onload=()=>box.replaceChildren(img);
+  img.src="https://www.google.com/s2/favicons?sz=128&domain="+
+    encodeURIComponent(t.domain.split("/")[0]);
+  return box;
+}
+function text(tag,content,cls){
+  const el=document.createElement(tag);
+  el.textContent=content;if(cls)el.className=cls;
+  return el;
+}
+function details(t){
+  const area=$("detailContent");
+  const link=text("a","Open Official Website ↗","visit");
+  link.href=url(t);link.target="_blank";link.rel="noopener noreferrer";
+  area.replaceChildren(logo(t),text("h2",t.name),
+    text("span",t.category,"tag"),text("p",t.desc),link);
+  $("details").showModal();
+}
+$("close").onclick=()=>$("details").close();
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const matches=data.filter(t=>
+    (category==="All Tools"||t.category===category)&&
+    (mode!=="top"||t.top)&&
+    (mode!=="favorites"||saved.has(t.name))&&
+    [t.name,t.category,t.desc,t.domain].join(" ").toLowerCase().includes(q)
+  );
+  $("heading").textContent=mode==="favorites"?"Your Favorites":
+    mode==="top"?"Top Picks":category==="All Tools"?"All AI Tools":category+" AI";
+  $("count").textContent=matches.length+" tools found";
+  $("tools").replaceChildren();
+  $("all").classList.toggle("active",mode==="all");
+  $("top").classList.toggle("active",mode==="top");
+  $("favorites").classList.toggle("active",mode==="favorites");
+  document.querySelectorAll(".category").forEach(b=>
+    b.classList.toggle("active",b.dataset.name===category));
+  matches.forEach(t=>{
+    const card=text("article","","tool");
+    const star=text("button",saved.has(t.name)?"★":"☆","star");
+    star.classList.toggle("saved",saved.has(t.name));
+    star.setAttribute("aria-label","Favorite "+t.name);
+    star.setAttribute("aria-pressed",saved.has(t.name));
+    star.onclick=()=>{
+      if(saved.has(t.name))saved.delete(t.name);else saved.add(t.name);
+      save();render();
+    };
+    card.append(logo(t),star,text("h3",t.name),text("span",t.category,"tag"));
+    if(t.top)card.append(text("span","★ Top Pick","tag top"));
+    card.append(text("p",t.desc));
+    const btn=text("button","View Tool →","open");
+    btn.onclick=()=>details(t);
+    card.append(btn);$("tools").append(card);
+  });
+  if(!matches.length)$("tools").append(text("p","No matching tools. Try another search."));
+}
+categories.forEach(([icon,name])=>{
+  const b=text("button","","category");
+  b.dataset.name=name;
+  b.append(text("span",icon),document.createTextNode(name));
+  b.onclick=()=>{
+    category=name;mode="all";search.value="";updateHint();render();
+    $("heading").scrollIntoView({behavior:"smooth"});
+  };
+  $("categories").append(b);
+});
+function setMode(m){
+  mode=m;category="All Tools";search.value="";updateHint();render();
+  $("heading").scrollIntoView({behavior:"smooth"});
+}
+$("all").onclick=()=>setMode("all");
+$("top").onclick=()=>setMode("top");
+$("favorites").onclick=()=>setMode("favorites");
+let hintIndex=0;
+function updateHint(){
+  $("hint").style.display=search.value||document.activeElement===search?"none":"block";
+}
+setInterval(()=>{
+  hintIndex=(hintIndex+1)%data.length;
+  $("hint").textContent="Search "+data[hintIndex].name+"...";
+},2200);
+search.onfocus=updateHint;
+search.onblur=updateHint;
+search.oninput=()=>{
+  category="All Tools";mode="all";updateHint();render();
+};
+render();
+</script>
+</body>
+</html>
